@@ -23,19 +23,20 @@ status-website:
   faviconSvg: https://raw.githubusercontent.com/kelvindesman/status-layanan/master/assets/icon.png
   name: Status Layanan Yuki Tera Solution
   introTitle: "Status Layanan"
-  introMessage: "Pantauan otomatis setiap 5 menit untuk layanan yang dikelola Yuki Tera Solution. Ada kendala yang tidak tampil di sini? Hubungi tim kami melalui [yukiterasolution.com](https://www.yukiterasolution.com)."
+  introMessage: "Pantauan otomatis setiap 5 menit untuk layanan yang dikelola Yuki Tera Solution."
   # English versions for the ID/EN switch (Yuki Tera fork of the status page, see status-page/).
   introTitleEn: "Service Status"
-  introMessageEn: "Automatic checks every 5 minutes for services run by Yuki Tera Solution. Having an issue that is not shown here? Contact our team at [yukiterasolution.com](https://www.yukiterasolution.com)."
+  introMessageEn: "Automatic checks every 5 minutes for services run by Yuki Tera Solution."
+  contactHref: https://www.yukiterasolution.com/contact
+  contactText: Ada kendala yang tidak tampil di sini?
+  contactLabel: Hubungi tim kami
+  contactTextEn: Having an issue that is not shown here?
+  contactLabelEn: Contact our team
   siteNamesEn:
     "BosQ (Aplikasi Kasir)": "BosQ (POS app)"
     "Sinar Suar Baru (Aplikasi Kasir)": "Sinar Suar Baru (POS app)"
   theme: light
   hideNavTitle: true
-  navbar:
-    - title: yukiterasolution.com ↗
-      href: https://www.yukiterasolution.com
-      target: _blank
   css: |
     :root {
       --body-background-color: #f5f7fa;
@@ -80,7 +81,7 @@ i18n:
   ms: ms
   loading: Memuat
   navGitHub: GitHub
-  footer: "Dikelola oleh [Yuki Tera Solution](https://www.yukiterasolution.com)."
+  footer: "© $YEAR PT Yuki Tera Akselerasi"
   rateLimitExceededTitle: Batas permintaan terlampaui
   rateLimitExceededIntro: "Halaman ini sementara tidak dapat memuat data terbaru. Silakan coba lagi beberapa menit lagi."
   errorTitle: Terjadi kesalahan
@@ -117,6 +118,6 @@ i18n:
 # English strings for the ID/EN switch. Anything not listed falls back to Upptime's English defaults.
 i18nEn:
   allSystemsOperational: All services are running normally
-  footer: "Run by [Yuki Tera Solution](https://www.yukiterasolution.com)."
+  footer: "© $YEAR PT Yuki Tera Akselerasi"
   up: Operational
   down: Outage

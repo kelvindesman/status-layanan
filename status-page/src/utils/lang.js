@@ -28,8 +28,11 @@ export const applyLang = () => {
   if (lang === "en" && config.i18nEn) {
     Object.assign(config.i18n, config.i18nEn);
     const site = config["status-website"] || {};
-    if (site.introTitleEn) site.introTitle = site.introTitleEn;
-    if (site.introMessageEn) site.introMessage = site.introMessageEn;
+    // Any string key ending in "En" (introTitleEn, introMessageEn, contactTextEn, ...) replaces
+    // its Indonesian counterpart.
+    for (const key of Object.keys(site)) {
+      if (key.endsWith("En") && typeof site[key] === "string") site[key.slice(0, -2)] = site[key];
+    }
   }
   if (typeof document !== "undefined") document.documentElement.lang = lang;
   return lang;

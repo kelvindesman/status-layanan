@@ -33,6 +33,19 @@ console.log(`ok: 10 loads, 0 api.github.com calls, ${feedCalls.length} feed read
 assert.ok(await page.getByText("BosQ (Aplikasi Kasir)").isVisible());
 assert.equal(await page.getByText("Terjadi kesalahan").count(), 0, "error page shown");
 
+// source: Kelvin 2026-12-17 chat — remove nav link to yukiterasolution.com, contact line as a
+// secondary CTA, footer "© <current year> PT Yuki Tera Akselerasi".
+assert.equal(await page.locator('nav a[href="https://www.yukiterasolution.com"]').count(), 0, "nav link still shown");
+const cta = page.getByRole("link", { name: "Hubungi tim kami" });
+assert.equal(await cta.getAttribute("href"), "https://www.yukiterasolution.com/contact");
+const box = await cta.boundingBox();
+assert.ok(box && box.height >= 44, `CTA height ${box && box.height}`);
+assert.ok(await page.getByText("Ada kendala yang tidak tampil di sini?").isVisible());
+const year = String(new Date().getFullYear());
+assert.equal((await page.locator("footer").innerText()).trim(), `© ${year} PT Yuki Tera Akselerasi`);
+console.log("ok: no nav link, CTA -> /contact (>=44px), footer year");
+await page.screenshot({ path: process.env.SHOT_ID_HOME || "status-id.png" });
+
 // 2. Switch to English, persists across reload, then back to Indonesian.
 await page.getByRole("button", { name: "EN" }).click();
 await page.waitForLoadState("load");
@@ -44,6 +57,7 @@ assert.equal(await page.getByRole("button", { name: "EN" }).getAttribute("aria-p
 await page.reload({ waitUntil: "load" });
 await page.getByText("Service Status").waitFor();
 await page.getByText("All services are running normally").waitFor();
+assert.ok(await page.getByRole("link", { name: "Contact our team" }).isVisible(), "EN CTA missing");
 console.log("ok: EN applied and persisted after reload");
 await page.screenshot({ path: process.env.SHOT_EN || "status-en.png" });
 

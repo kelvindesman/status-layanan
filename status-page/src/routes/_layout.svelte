@@ -96,7 +96,7 @@
 <footer>
   <p>
     {@html snarkdown(
-      config.i18n.footer.replace(/\$REPO/, `https://github.com/${config.owner}/${config.repo}`)
+      config.i18n.footer.replace(/\$REPO/, `https://github.com/${config.owner}/${config.repo}`).replace(/\$YEAR/g, String(new Date().getFullYear()))
     )}
   </p>
 </footer>
