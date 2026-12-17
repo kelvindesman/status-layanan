@@ -1,0 +1,38 @@
+[
+  {
+    "name": "BosQ (Aplikasi Kasir)",
+    "url": "https://bosq.yukiterasolution.com",
+    "icon": "https://icons.duckduckgo.com/ip3/bosq.yukiterasolution.com.ico",
+    "slug": "bos-q-aplikasi-kasir",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 3187,
+    "timeDay": 3187,
+    "timeWeek": 3187,
+    "timeMonth": 3187,
+    "timeYear": 3187,
+    "dailyMinutesDown": {}
+  },
+  {
+    "name": "Sinar Suar Baru (Aplikasi Kasir)",
+    "url": "https://sinarsuarbaru.com",
+    "icon": "https://icons.duckduckgo.com/ip3/sinarsuarbaru.com.ico",
+    "slug": "sinar-suar-baru-aplikasi-kasir",
+    "status": "up",
+    "uptime": "100.00%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "100.00%",
+    "uptimeYear": "100.00%",
+    "time": 858,
+    "timeDay": 858,
+    "timeWeek": 858,
+    "timeMonth": 858,
+    "timeYear": 858,
+    "dailyMinutesDown": {}
+  }
+]
