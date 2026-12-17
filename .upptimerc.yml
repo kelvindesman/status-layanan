@@ -25,11 +25,11 @@ status-website:
   introTitle: "Status Layanan"
   introMessage: "Pantauan otomatis setiap 5 menit untuk layanan yang dikelola Yuki Tera Solution. Ada kendala yang tidak tampil di sini? Hubungi tim kami melalui [yukiterasolution.com](https://www.yukiterasolution.com)."
   theme: light
+  hideNavTitle: true
   navbar:
-    - title: Status
-      href: /
-    - title: Yuki Tera Solution
+    - title: yukiterasolution.com ↗
       href: https://www.yukiterasolution.com
+      target: _blank
   css: |
     :root {
       --body-background-color: #f5f7fa;
@@ -46,9 +46,11 @@ status-website:
     }
     body { font-family: "Helvetica Neue", Arial, sans-serif; }
     nav { border-bottom-width: 3px !important; }
-    nav .logo img { max-height: 40px; width: auto; }
-    a { color: #f26726; }
-    a:hover { color: #05233d; }
+    nav .logo img { height: 36px; width: auto; display: block; }
+    nav ul a { color: #05233d !important; font-size: 0.95rem; font-weight: 500; opacity: 0.8; border-bottom: 0 !important; }
+    nav ul a:hover { opacity: 1; color: #f26726 !important; }
+    main a { color: #05233d; }
+    main .lead a, footer a { color: #f26726; }
 
 i18n:
   locale: id
