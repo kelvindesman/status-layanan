@@ -1,0 +1,68 @@
+# Yuki Tera: not an Upptime-generated workflow (Update Template CI leaves it alone).
+# Builds the forked status page in status-page/ and deploys it with GitHub Pages
+# (Pages source = GitHub Actions). Upptime's own Static Site CI still builds the stock
+# page to the gh-pages branch, which Pages no longer serves.
+# Live data (summary.json, api/static/feed.json) is read in the browser, so the site only
+# needs rebuilding when the page code or .upptimerc.yml changes.
+name: Status Site
+on:
+  push:
+    branches: [master]
+    paths:
+      - "status-page/**"
+      - ".upptimerc.yml"
+      - "assets/**"
+      - ".github/workflows/status-site.yml"
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+concurrency:
+  group: status-site
+  cancel-in-progress: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: status-page/package-lock.json
+      - name: Install
+        working-directory: status-page
+        env:
+          CYPRESS_INSTALL_BINARY: "0"
+        run: npm ci --no-audit --no-fund --loglevel=error
+      - name: Export
+        working-directory: status-page
+        run: npm run export
+      - name: Add assets
+        run: cp -r assets/* status-page/__sapper__/export/
+      - name: Smoke check export
+        run: |
+          set -e
+          f=status-page/__sapper__/export/index.html
+          test -s "$f"
+          grep -q "Status Layanan" "$f"
+          grep -q "api/static/feed.json" -r status-page/__sapper__/export/client
+          if grep -rq "api.github.com" status-page/__sapper__/export/client --include='*.js'; then
+            echo "export still calls the GitHub API from the browser" && exit 1
+          fi
+          test "$(cat status-page/__sapper__/export/CNAME)" = "status-layanan.yukiterasolution.com"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: status-page/__sapper__/export
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

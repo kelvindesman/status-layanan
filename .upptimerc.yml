@@ -24,6 +24,12 @@ status-website:
   name: Status Layanan Yuki Tera Solution
   introTitle: "Status Layanan"
   introMessage: "Pantauan otomatis setiap 5 menit untuk layanan yang dikelola Yuki Tera Solution. Ada kendala yang tidak tampil di sini? Hubungi tim kami melalui [yukiterasolution.com](https://www.yukiterasolution.com)."
+  # English versions for the ID/EN switch (Yuki Tera fork of the status page, see status-page/).
+  introTitleEn: "Service Status"
+  introMessageEn: "Automatic checks every 5 minutes for services run by Yuki Tera Solution. Having an issue that is not shown here? Contact our team at [yukiterasolution.com](https://www.yukiterasolution.com)."
+  siteNamesEn:
+    "BosQ (Aplikasi Kasir)": "BosQ (POS app)"
+    "Sinar Suar Baru (Aplikasi Kasir)": "Sinar Suar Baru (POS app)"
   theme: light
   hideNavTitle: true
   navbar:
@@ -107,3 +113,10 @@ i18n:
   history: Riwayat
   responseTime: Waktu respons
   uptime: Uptime
+
+# English strings for the ID/EN switch. Anything not listed falls back to Upptime's English defaults.
+i18nEn:
+  allSystemsOperational: All services are running normally
+  footer: "Run by [Yuki Tera Solution](https://www.yukiterasolution.com)."
+  up: Operational
+  down: Outage
