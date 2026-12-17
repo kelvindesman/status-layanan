@@ -22,7 +22,7 @@ page.on("request", (r) => {
 // 1. Ten loads (more than the ~7 that used to exhaust the 60/hour quota) make no GitHub API calls.
 const before = await quota();
 for (let i = 0; i < 10; i++) {
-  await page.goto(`${URL}?n=${i}`, { waitUntil: "networkidle" });
+  await page.goto(`${URL}?n=${i}`, { waitUntil: "load" });
   await page.getByText("Semua layanan berjalan normal").or(page.getByText("Gangguan Aktif")).first().waitFor();
 }
 const after = await quota();
@@ -35,19 +35,20 @@ assert.equal(await page.getByText("Terjadi kesalahan").count(), 0, "error page s
 
 // 2. Switch to English, persists across reload, then back to Indonesian.
 await page.getByRole("button", { name: "EN" }).click();
-await page.waitForLoadState("networkidle");
+await page.waitForLoadState("load");
 await page.getByText("Service Status").waitFor();
 assert.ok(await page.getByText("BosQ (POS app)").isVisible(), "site name not translated");
 assert.ok(await page.getByText("Live Status").isVisible());
 assert.equal(await page.evaluate(() => document.documentElement.lang), "en");
 assert.equal(await page.getByRole("button", { name: "EN" }).getAttribute("aria-pressed"), "true");
-await page.reload({ waitUntil: "networkidle" });
+await page.reload({ waitUntil: "load" });
 await page.getByText("Service Status").waitFor();
+await page.getByText("All services are running normally").waitFor();
 console.log("ok: EN applied and persisted after reload");
 await page.screenshot({ path: process.env.SHOT_EN || "status-en.png" });
 
 await page.getByRole("button", { name: "ID" }).click();
-await page.waitForLoadState("networkidle");
+await page.waitForLoadState("load");
 await page.getByText("Status Langsung").waitFor();
 assert.ok(await page.getByText("BosQ (Aplikasi Kasir)").isVisible());
 assert.equal(await page.evaluate(() => document.documentElement.lang), "id");
@@ -55,7 +56,7 @@ console.log("ok: back to ID");
 
 // 3. ?lang=en link works for a fresh visitor.
 const fresh = await (await browser.newContext()).newPage();
-await fresh.goto(`${URL}?lang=en`, { waitUntil: "networkidle" });
+await fresh.goto(`${URL}?lang=en`, { waitUntil: "load" });
 await fresh.getByText("Service Status").waitFor();
 console.log("ok: ?lang=en for fresh visitor");
 await fresh.screenshot({ path: process.env.SHOT_ID || "status-lang-param.png" });
