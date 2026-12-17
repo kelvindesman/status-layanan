@@ -2,7 +2,7 @@
 // Unauthenticated GitHub API calls are capped at 60 per hour per IP and one page load used 8,
 // so a shop on one shared IP saw "rate limit exceeded" after ~7 loads.
 // Instead, the "Static Feed" workflow (.github/workflows/static-feed.yml) writes
-// api/static/feed.json every 5 minutes and on every issue event, and this module serves the
+// feed/feed.json every 5 minutes and on every issue event, and this module serves the
 // same calls the components make (issues.listForRepo, issues.get, issues.listComments,
 // repos.listCommits) from that file on raw.githubusercontent.com, which has no such limit.
 import config from "../data/config.json";
@@ -11,7 +11,7 @@ let { userContentBaseUrl } = config["status-website"] || {};
 if (!userContentBaseUrl) userContentBaseUrl = "https://raw.githubusercontent.com";
 
 const feedUrl = () =>
-  `${userContentBaseUrl}/${config.owner}/${config.repo}/master/api/static/feed.json`;
+  `${userContentBaseUrl}/${config.owner}/${config.repo}/master/feed/feed.json`;
 
 let feedPromise;
 export const loadFeed = () => {

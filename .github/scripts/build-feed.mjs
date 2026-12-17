@@ -1,4 +1,4 @@
-// Builds api/static/feed.json: every issue the status page shows (labels "status" and
+// Builds feed/feed.json: every issue the status page shows (labels "status" and
 // "maintenance"), their comments, and the recent commits per monitored site used by the
 // response-time graph. The status page reads this file from raw.githubusercontent.com instead
 // of calling api.github.com from the visitor's browser (60 calls/hour/IP limit).
@@ -9,7 +9,7 @@ const [owner, repo] = (process.env.GITHUB_REPOSITORY || "").split("/");
 const token = process.env.GH_TOKEN;
 if (!owner || !repo || !token) throw new Error("GITHUB_REPOSITORY and GH_TOKEN are required");
 
-const OUT = "api/static/feed.json";
+const OUT = "feed/feed.json";
 const MAX_ISSUES_PER_LABEL = 300;
 const COMMITS_PER_SITE = 28;
 
@@ -112,7 +112,7 @@ for (const site of summary) {
 
 // No timestamp field: the file only changes (and is only committed) when the data changes.
 const feed = { issues, comments, commits };
-await mkdir("api/static", { recursive: true });
+await mkdir("feed", { recursive: true });
 await writeFile(OUT, JSON.stringify(feed, null, 1) + "\n");
 console.log(
   `feed: ${issues.length} issues, ${Object.keys(comments).length} with comments, ${Object.keys(commits).length} sites`

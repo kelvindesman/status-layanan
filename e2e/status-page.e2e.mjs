@@ -1,0 +1,64 @@
+// E2E for the live status page. Run: node e2e/status-page.e2e.mjs (needs playwright resolvable,
+// or PLAYWRIGHT=/abs/path/node_modules/playwright/index.js).
+// source: Kelvin 2026-12-17 chat — "keep getting limit" (GitHub API rate limit on the status page)
+// and "add language switcher english indonesia".
+const { chromium } = (await import(process.env.PLAYWRIGHT || "playwright")).default ?? (await import(process.env.PLAYWRIGHT || "playwright"));
+import assert from "node:assert/strict";
+
+const URL = process.env.STATUS_URL || "https://status-layanan.yukiterasolution.com/";
+const quota = async () =>
+  (await (await fetch("https://api.github.com/rate_limit")).json()).resources.core.remaining;
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext();
+const page = await ctx.newPage();
+const apiCalls = [];
+const feedCalls = [];
+page.on("request", (r) => {
+  if (r.url().startsWith("https://api.github.com")) apiCalls.push(r.url());
+  if (r.url().includes("/feed/feed.json")) feedCalls.push(r.url());
+});
+
+// 1. Ten loads (more than the ~7 that used to exhaust the 60/hour quota) make no GitHub API calls.
+const before = await quota();
+for (let i = 0; i < 10; i++) {
+  await page.goto(`${URL}?n=${i}`, { waitUntil: "networkidle" });
+  await page.getByText("Semua layanan berjalan normal").or(page.getByText("Gangguan Aktif")).first().waitFor();
+}
+const after = await quota();
+assert.equal(apiCalls.length, 0, `browser called api.github.com: ${apiCalls.join(", ")}`);
+assert.ok(feedCalls.length >= 10, `feed fetched ${feedCalls.length} times`);
+assert.equal(after, before, `unauthenticated quota moved ${before} -> ${after}`);
+console.log(`ok: 10 loads, 0 api.github.com calls, ${feedCalls.length} feed reads, quota ${before} -> ${after}`);
+assert.ok(await page.getByText("BosQ (Aplikasi Kasir)").isVisible());
+assert.equal(await page.getByText("Terjadi kesalahan").count(), 0, "error page shown");
+
+// 2. Switch to English, persists across reload, then back to Indonesian.
+await page.getByRole("button", { name: "EN" }).click();
+await page.waitForLoadState("networkidle");
+await page.getByText("Service Status").waitFor();
+assert.ok(await page.getByText("BosQ (POS app)").isVisible(), "site name not translated");
+assert.ok(await page.getByText("Live Status").isVisible());
+assert.equal(await page.evaluate(() => document.documentElement.lang), "en");
+assert.equal(await page.getByRole("button", { name: "EN" }).getAttribute("aria-pressed"), "true");
+await page.reload({ waitUntil: "networkidle" });
+await page.getByText("Service Status").waitFor();
+console.log("ok: EN applied and persisted after reload");
+await page.screenshot({ path: process.env.SHOT_EN || "status-en.png" });
+
+await page.getByRole("button", { name: "ID" }).click();
+await page.waitForLoadState("networkidle");
+await page.getByText("Status Langsung").waitFor();
+assert.ok(await page.getByText("BosQ (Aplikasi Kasir)").isVisible());
+assert.equal(await page.evaluate(() => document.documentElement.lang), "id");
+console.log("ok: back to ID");
+
+// 3. ?lang=en link works for a fresh visitor.
+const fresh = await (await browser.newContext()).newPage();
+await fresh.goto(`${URL}?lang=en`, { waitUntil: "networkidle" });
+await fresh.getByText("Service Status").waitFor();
+console.log("ok: ?lang=en for fresh visitor");
+await fresh.screenshot({ path: process.env.SHOT_ID || "status-lang-param.png" });
+
+await browser.close();
+console.log("ALL PASS");

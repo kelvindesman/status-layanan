@@ -1,0 +1,82 @@
+{
+ "issues": [],
+ "comments": {},
+ "commits": {
+  "bos-q-aplikasi-kasir": [
+   {
+    "sha": "f41271aea9b41844ea9b1d7ef82deed81b6ed127",
+    "commit": {
+     "message": "🟩 BosQ (Aplikasi Kasir) is up (200 in 2715 ms) [skip ci] [upptime]",
+     "committer": {
+      "date": "2026-12-17T09:13:10Z"
+     }
+    }
+   },
+   {
+    "sha": "35e79a1ca6ce316cfc77dcc2cadca23f221e96aa",
+    "commit": {
+     "message": "🟩 BosQ (Aplikasi Kasir) is up (200 in 3119 ms) [skip ci] [upptime]",
+     "committer": {
+      "date": "2026-12-17T05:17:22Z"
+     }
+    }
+   },
+   {
+    "sha": "30c9b1b6afb22a3e957f4aba094cefa4e9894377",
+    "commit": {
+     "message": "🟩 BosQ (Aplikasi Kasir) is up (200 in 3041 ms) [skip ci] [upptime]",
+     "committer": {
+      "date": "2026-12-17T05:06:16Z"
+     }
+    }
+   },
+   {
+    "sha": "a6d9d5535d53c997e997b3a3675b8f4143e6ed76",
+    "commit": {
+     "message": "🟩 BosQ (Aplikasi Kasir) is up (200 in 3187 ms) [skip ci] [upptime]",
+     "committer": {
+      "date": "2026-12-17T03:59:57Z"
+     }
+    }
+   }
+  ],
+  "sinar-suar-baru-aplikasi-kasir": [
+   {
+    "sha": "bb9364126bf54a8f99e61d2247adad4519b6d18d",
+    "commit": {
+     "message": "🟩 Sinar Suar Baru (Aplikasi Kasir) is up (200 in 706 ms) [skip ci] [upptime]",
+     "committer": {
+      "date": "2026-12-17T09:13:11Z"
+     }
+    }
+   },
+   {
+    "sha": "b529cfa48a9625ccceb1cfe439898fca1a36c5b9",
+    "commit": {
+     "message": "🟩 Sinar Suar Baru (Aplikasi Kasir) is up (200 in 1016 ms) [skip ci] [upptime]",
+     "committer": {
+      "date": "2026-12-17T05:17:23Z"
+     }
+    }
+   },
+   {
+    "sha": "32ae495c6fcde2e9aa8ad326eceda6264051e9c9",
+    "commit": {
+     "message": "🟩 Sinar Suar Baru (Aplikasi Kasir) is up (200 in 801 ms) [skip ci] [upptime]",
+     "committer": {
+      "date": "2026-12-17T05:06:17Z"
+     }
+    }
+   },
+   {
+    "sha": "6ca04ca3b23bd7f9e68233c1f133453b6f9612f4",
+    "commit": {
+     "message": "🟩 Sinar Suar Baru (Aplikasi Kasir) is up (200 in 858 ms) [skip ci] [upptime]",
+     "committer": {
+      "date": "2026-12-17T03:59:58Z"
+     }
+    }
+   }
+  ]
+ }
+}

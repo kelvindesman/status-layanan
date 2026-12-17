@@ -25,11 +25,12 @@ Phase 2 (not active): Supabase Auth `/auth/v1/health` checks per project. Secret
 - New `$SECRET` references in `.upptimerc.yml` are picked up by Setup CI, which regenerates the workflow
   secret allowlist (`SECRETS_CONTEXT`) automatically.
 - **Forked status page** (`status-page/`, upstream `upptime/status-page` at the commit in
-  `status-page/UPSTREAM_COMMIT`). Changes: `src/utils/createOctokit.js` reads `api/static/feed.json`
+  `status-page/UPSTREAM_COMMIT`). Changes: `src/utils/createOctokit.js` reads `feed/feed.json`
   instead of calling api.github.com from the browser (60 calls/hour/IP limit; one load used 8), and
   `src/utils/lang.js` + `Nav.svelte` add the ID/EN switch (`?lang=en` also works). English strings:
   `i18nEn`, `status-website.introTitleEn/introMessageEn/siteNamesEn` in `.upptimerc.yml`.
-- **Static Feed** workflow writes `api/static/feed.json` every 5 minutes and on every issue event.
+- **Static Feed** workflow writes `feed/feed.json` every 5 minutes and on every issue event. Keep it out of
+  `api/`: Upptime deletes any `api/<dir>` that is not a monitored site (it removed `api/static/` once).
 - **Status Site** workflow builds `status-page/` and deploys it through GitHub Pages (source: GitHub
   Actions). Upptime's own Static Site CI still builds the stock page to `gh-pages`, which is not served.
 - Incidents and scheduled maintenance: open an issue with label `status` (and the service slug label).

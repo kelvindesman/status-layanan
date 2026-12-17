@@ -12,7 +12,7 @@ const feed = {
   commits: { "bos-q-aplikasi-kasir": [{ commit: { message: "a" } }, { commit: { message: "b" } }] },
 };
 let calls = 0;
-globalThis.fetch = async (url) => { calls++; expect(url).toBe("https://raw.githubusercontent.com/o/r/master/api/static/feed.json"); return { ok: true, json: async () => feed }; };
+globalThis.fetch = async (url) => { calls++; expect(url).toBe("https://raw.githubusercontent.com/o/r/master/feed/feed.json"); return { ok: true, json: async () => feed }; };
 const { createOctokit } = await import("./createOctokit.js");
 const o = createOctokit();
 test("open status issues only", async () => {

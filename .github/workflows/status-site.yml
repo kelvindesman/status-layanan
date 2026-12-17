@@ -2,7 +2,7 @@
 # Builds the forked status page in status-page/ and deploys it with GitHub Pages
 # (Pages source = GitHub Actions). Upptime's own Static Site CI still builds the stock
 # page to the gh-pages branch, which Pages no longer serves.
-# Live data (summary.json, api/static/feed.json) is read in the browser, so the site only
+# Live data (summary.json, feed/feed.json) is read in the browser, so the site only
 # needs rebuilding when the page code or .upptimerc.yml changes.
 name: Status Site
 on:
@@ -49,7 +49,7 @@ jobs:
           f=status-page/__sapper__/export/index.html
           test -s "$f"
           grep -q "Status Layanan" "$f"
-          grep -q "api/static/feed.json" -r status-page/__sapper__/export/client
+          grep -q "feed/feed.json" -r status-page/__sapper__/export/client
           if grep -rq "api.github.com" status-page/__sapper__/export/client --include='*.js'; then
             echo "export still calls the GitHub API from the browser" && exit 1
           fi

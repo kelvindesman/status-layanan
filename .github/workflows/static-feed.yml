@@ -1,5 +1,5 @@
 # Yuki Tera: not an Upptime-generated workflow (Update Template CI leaves it alone).
-# Writes api/static/feed.json for the status page so visitors never call api.github.com.
+# Writes feed/feed.json for the status page so visitors never call api.github.com.
 name: Static Feed
 on:
   schedule:
@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "Status Feed Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add api/static/feed.json
+          git add feed/feed.json
           if git diff --cached --quiet; then echo "feed unchanged"; exit 0; fi
           git commit -m ":card_file_box: Update static status feed [skip ci]"
           # Upptime commits to master every few minutes too; rebase and retry on a race.
