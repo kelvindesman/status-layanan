@@ -8,8 +8,7 @@
   export let slug;
   let loading = true;
 
-  let { apiBaseUrl,userContentBaseUrl } = config["status-website"] || {};
-  if (!apiBaseUrl) apiBaseUrl = "https://api.github.com";
+  let { userContentBaseUrl } = config["status-website"] || {};
   if (!userContentBaseUrl)  userContentBaseUrl = "https://raw.githubusercontent.com";
 
   const owner = config.owner;

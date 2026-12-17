@@ -11,8 +11,7 @@
   const repo = config.repo;
   let sites = [];
 
-  let { apiBaseUrl, userContentBaseUrl } = config["status-website"] || {};
-  if (!apiBaseUrl) apiBaseUrl = "https://api.github.com";
+  let { userContentBaseUrl } = config["status-website"] || {};
   if (!userContentBaseUrl) userContentBaseUrl = "https://raw.githubusercontent.com";
 
   const graphsBaseUrl = `${userContentBaseUrl}/${owner}/${repo}/master/graphs`;
