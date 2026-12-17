@@ -101,13 +101,19 @@
   .lang {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0;
     padding-left: 1rem;
   }
+  /* 44x44 tap target; the visible label stays small. */
   .lang button {
     background: none;
     border: 0;
-    padding: 0.5rem 0.4rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font: inherit;
     font-size: 0.85rem;
     letter-spacing: 0.04em;
@@ -121,6 +127,10 @@
   }
   .lang button:hover {
     opacity: 1;
+  }
+  .lang button:focus-visible {
+    outline: 2px solid #f26726;
+    outline-offset: -4px;
   }
   .lang .sep {
     opacity: 0.35;

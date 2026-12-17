@@ -43,7 +43,12 @@ assert.ok(box && box.height >= 44, `CTA height ${box && box.height}`);
 assert.ok(await page.getByText("Ada kendala yang tidak tampil di sini?").isVisible());
 const year = String(new Date().getFullYear());
 assert.equal((await page.locator("footer").innerText()).trim(), `© ${year} PT Yuki Tera Akselerasi`);
-console.log("ok: no nav link, CTA -> /contact (>=44px), footer year");
+// source: Kelvin 2026-12-17 chat — "yes" to enlarging the ID | EN buttons to 44px tap targets.
+for (const name of ["ID", "EN"]) {
+  const b = await page.getByRole("button", { name }).boundingBox();
+  assert.ok(b && b.width >= 44 && b.height >= 44, `${name} button ${b && b.width}x${b && b.height}`);
+}
+console.log("ok: no nav link, CTA -> /contact (>=44px), footer year, ID/EN >= 44px");
 await page.screenshot({ path: process.env.SHOT_ID_HOME || "status-id.png" });
 
 // 2. Switch to English, persists across reload, then back to Indonesian.
