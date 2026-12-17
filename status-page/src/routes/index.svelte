@@ -66,33 +66,44 @@
     gap: 0.75rem 1rem;
     margin-top: 1.25rem;
   }
-  .contact span {
+  .contact > span {
     opacity: 0.85;
   }
+  /* Same surface as the status cards: card background, 1px card border, 0.2rem radius. */
   .btn-secondary {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.4rem;
     min-height: 44px;
-    padding: 0 1.1rem;
-    border: 1.5px solid #05233d;
-    border-radius: 8px;
-    color: #05233d;
-    background: transparent;
-    font-weight: 600;
+    padding: 0 1rem;
+    border: 1px solid var(--card-border-color);
+    border-radius: 0.2rem;
+    background: var(--card-background-color);
+    color: var(--body-text-color);
+    font-size: 0.95rem;
+    font-weight: 500;
     text-decoration: none;
-    transition: background-color 150ms ease, color 150ms ease;
+    transition: border-color 150ms ease;
+  }
+  .btn-secondary span {
+    display: inline-block;
+    color: #f26726;
+    opacity: 1;
+    transition: transform 150ms ease;
   }
   .btn-secondary:hover {
-    background: #05233d;
-    color: #ffffff;
+    border-color: var(--body-text-color);
+  }
+  .btn-secondary:hover span {
+    transform: translateX(2px);
   }
   .btn-secondary:focus-visible {
     outline: 2px solid #f26726;
     outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .btn-secondary {
+    .btn-secondary,
+    .btn-secondary span {
       transition: none;
     }
   }
