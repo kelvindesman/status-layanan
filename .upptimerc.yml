@@ -1,31 +1,107 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+owner: kelvindesman
+repo: status-layanan
 
+# Checks run every 5 minutes from GitHub Actions runners (US-hosted).
+# Phase 2 (not active): Supabase Auth /auth/v1/health per project, secrets
+# BOSQ_AUTH_HEALTH_URL, BOSQ_SUPABASE_KEY, SSB_AUTH_HEALTH_URL, SSB_SUPABASE_KEY already set.
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: BosQ (Aplikasi Kasir)
+    url: https://bosq.yukiterasolution.com
+    maxResponseTime: 10000
+  - name: Sinar Suar Baru (Aplikasi Kasir)
+    url: https://sinarsuarbaru.com
+    maxResponseTime: 10000
+
+# Outage issues are opened in this repo and assigned here (GitHub notifies by email/app).
+assignees:
+  - kelvindesman
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status-layanan.yukiterasolution.com
+  logoUrl: https://raw.githubusercontent.com/kelvindesman/status-layanan/master/assets/logo.png
+  favicon: https://raw.githubusercontent.com/kelvindesman/status-layanan/master/assets/icon.png
+  faviconSvg: https://raw.githubusercontent.com/kelvindesman/status-layanan/master/assets/icon.png
+  name: Status Layanan Yuki Tera Solution
+  introTitle: "Status Layanan"
+  introMessage: "Pantauan otomatis setiap 5 menit untuk layanan yang dikelola Yuki Tera Solution. Ada kendala yang tidak tampil di sini? Hubungi tim kami melalui [yukiterasolution.com](https://www.yukiterasolution.com)."
+  theme: light
   navbar:
     - title: Status
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+    - title: Yuki Tera Solution
+      href: https://www.yukiterasolution.com
+  css: |
+    :root {
+      --body-background-color: #f5f7fa;
+      --body-text-color: #05233d;
+      --card-background-color: #ffffff;
+      --card-border-color: #dde3ea;
+      --nav-background-color: #ffffff;
+      --nav-border-bottom-color: #f26726;
+      --nav-current-border-bottom-color: #f26726;
+      --error-button-border-color: #05233d;
+      --error-button-background-color: #05233d;
+      --submit-button-border-color: #05233d;
+      --submit-button-background-color: #05233d;
+    }
+    body { font-family: "Helvetica Neue", Arial, sans-serif; }
+    nav { border-bottom-width: 3px !important; }
+    nav .logo img { max-height: 40px; width: auto; }
+    a { color: #f26726; }
+    a:hover { color: #05233d; }
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+i18n:
+  locale: id
+  activeIncidents: Gangguan Aktif
+  allSystemsOperational: Semua layanan berjalan normal
+  incidentReport: "Gangguan #$NUMBER"
+  activeIncidentSummary: "Dibuka $DATE dengan $POSTS pembaruan"
+  anIncidentReport: Laporan gangguan
+  pastIncidents: Riwayat Gangguan
+  pastIncidentsResolved: "Selesai dalam $MINUTES menit dengan $POSTS pembaruan"
+  liveStatus: Status Langsung
+  overallUptime: "Uptime keseluruhan: $UPTIME"
+  overallUptimeTitle: Uptime keseluruhan
+  averageResponseTime: "Rata-rata waktu respons: $TIMEms"
+  averageResponseTimeTitle: Rata-rata waktu respons
+  sevelDayResponseTime: Waktu respons 7 hari
+  responseTimeMs: Waktu respons (ms)
+  up: Normal
+  down: Gangguan
+  degraded: Lambat
+  ms: ms
+  loading: Memuat
+  navGitHub: GitHub
+  footer: "Dikelola oleh [Yuki Tera Solution](https://www.yukiterasolution.com)."
+  rateLimitExceededTitle: Batas permintaan terlampaui
+  rateLimitExceededIntro: "Halaman ini sementara tidak dapat memuat data terbaru. Silakan coba lagi beberapa menit lagi."
+  errorTitle: Terjadi kesalahan
+  errorIntro: "Halaman tidak dapat dimuat."
+  errorText: "Silakan muat ulang halaman."
+  errorHome: Kembali ke beranda
+  pastScheduledMaintenance: Riwayat Pemeliharaan Terjadwal
+  scheduledMaintenance: Pemeliharaan Terjadwal
+  scheduledMaintenanceSummaryStarted: "Dimulai $DATE selama $DURATION menit"
+  scheduledMaintenanceSummaryStarts: "Dimulai $DATE selama $DURATION menit"
+  startedAt: Dimulai
+  startsAt: Mulai
+  duration: Durasi
+  durationMin: "$DURATION menit"
+  incidentCompleted: Selesai
+  incidentScheduled: Terjadwal
+  incidentTitle: Detail Gangguan
+  incidentDetails: Detail Gangguan
+  incidentFixed: Sudah diperbaiki
+  incidentOngoing: Sedang berlangsung
+  incidentOpenedAt: Dibuka
+  incidentClosedAt: Ditutup
+  incidentSubscribe: Ikuti pembaruan
+  incidentViewOnGitHub: Lihat di GitHub
+  incidentCommentSummary: "Ditulis $DATE oleh $AUTHOR"
+  incidentBack: ← Kembali ke semua gangguan
+  pastIncidentsResolvedNow: Sudah selesai
+  url: URL
+  status: Status
+  history: Riwayat
+  responseTime: Waktu respons
+  uptime: Uptime
